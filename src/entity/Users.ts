@@ -12,6 +12,9 @@ export class Users {
     @Column({ unique: true })
     email!: string
 
+    @Column({})
+    password!: string
+
     @ManyToOne("Situations", (situations: Situations) => situations.users)
     @JoinColumn({ name: "situation_id" })
     situation!: Situations

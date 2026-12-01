@@ -23,11 +23,13 @@ export default class CreateUsersseed {
             { id: 1,
                 name: "Adriano Baião",
                 email: "baiao@baiao.com.br",
+                password: "123456",
                 situation: situation
             },
             { id: 2,
                 name: "Aurora",
                 email: "aurora@baiao.com.br",
+                password: "654321",
                 situation: situation
             }
         ];

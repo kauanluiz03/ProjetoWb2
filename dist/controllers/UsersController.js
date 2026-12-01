@@ -50,6 +50,9 @@ router.post("/", async (req, res) => {
             email: yup.string()
                 .email("E-mail inválido")
                 .required("O campo e-mail é obrigatório"),
+            password: yup.string()
+                .required("O campo senha é obrigatório")
+                .min(6, "O campo senha deve ter no mínimo 6 caracteres"),
             situation: yup.number()
                 .required("O campo situação é obrigatório"),
         });
