@@ -3,6 +3,7 @@ import type { ProductCategories } from "./ProductCategories.js";
 export declare class Products {
     id: number;
     name: string;
+    slug: string;
     productSituation: ProductSituations;
     productCategory: ProductCategories;
     createdAt: Date;

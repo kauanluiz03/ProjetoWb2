@@ -10,6 +10,9 @@ export class Products {
     @Column()
     name!: string
 
+    @Column({ unique: true })
+    slug!: string;
+
     @ManyToOne("ProductSituations", (s: ProductSituations) => s.products)
     @JoinColumn({ name: "productSituationId" })
     productSituation!: ProductSituations

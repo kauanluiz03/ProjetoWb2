@@ -11,6 +11,7 @@ import { Entity, PrimaryGeneratedColumn, Column, JoinColumn, ManyToOne } from "t
 let Products = class Products {
     id;
     name;
+    slug;
     productSituation;
     productCategory;
     createdAt;
@@ -24,6 +25,10 @@ __decorate([
     Column(),
     __metadata("design:type", String)
 ], Products.prototype, "name", void 0);
+__decorate([
+    Column({ unique: true }),
+    __metadata("design:type", String)
+], Products.prototype, "slug", void 0);
 __decorate([
     ManyToOne("ProductSituations", (s) => s.products),
     JoinColumn({ name: "productSituationId" }),

@@ -3,6 +3,7 @@ import CreateSituationSeeds from "./seeds/CreateSituationSeeds.js";
 import CreateProductSituationsSeeds from "./seeds/CreateProductsSituationSeeds.js";
 import CreateProductCategoriesSeeds from "./seeds/CreateProductCategorySeeds.js";
 import CreateUsersseed from "./seeds/CreateUsersSeeds.js";
+import CreateProductsSeeds from "./seeds/CreateProductSeeds.js";
 
 
 const runSeeds = async () => {
@@ -17,12 +18,14 @@ const runSeeds = async () => {
         const userSeed = new CreateUsersseed();
         const productSituationSeeds = new CreateProductSituationsSeeds();
         const productCategorySeeds = new CreateProductCategoriesSeeds();
+        const productSeeds = new CreateProductsSeeds();
 
         //executa os seeds
         await situationSeeds.run(AppDataSource);
         await userSeed.run(AppDataSource);
         await productSituationSeeds.run(AppDataSource);
         await productCategorySeeds.run(AppDataSource);
+        await productSeeds.run(AppDataSource);
 
     }catch(error){
 
