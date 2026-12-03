@@ -7,10 +7,12 @@ import { Not } from 'typeorm';
 import * as yup from 'yup';
 import bcrypt from 'bcryptjs';
 
+import {verifyToken} from "../middlewares/AuthMiddleware.js";
+
 const router = express.Router();
 
 // listar usuários (com paginação)
-router.get("/", async (req: Request, res: Response) => {
+router.get("/", verifyToken, async (req: Request, res: Response) => {
     try {
         const repository = AppDataSource.getRepository(Users);
         const page = Number(req.query.page) || 1;

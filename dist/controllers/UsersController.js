@@ -6,9 +6,10 @@ import { PaginationServices } from '../services/PaginationServices.js';
 import { Not } from 'typeorm';
 import * as yup from 'yup';
 import bcrypt from 'bcryptjs';
+import { verifyToken } from "../middlewares/AuthMiddleware.js";
 const router = express.Router();
 // listar usuários (com paginação)
-router.get("/", async (req, res) => {
+router.get("/", verifyToken, async (req, res) => {
     try {
         const repository = AppDataSource.getRepository(Users);
         const page = Number(req.query.page) || 1;

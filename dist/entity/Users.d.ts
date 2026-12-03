@@ -4,6 +4,7 @@ export declare class Users {
     name: string;
     email: string;
     password: string;
+    recoverPassword: string;
     situation: Situations;
     createdAt: Date;
     updatedAt: Date;

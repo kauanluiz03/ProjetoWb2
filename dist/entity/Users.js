@@ -14,6 +14,7 @@ let Users = class Users {
     name;
     email;
     password;
+    recoverPassword;
     situation;
     createdAt;
     updatedAt;
@@ -37,6 +38,10 @@ __decorate([
     Column({}),
     __metadata("design:type", String)
 ], Users.prototype, "password", void 0);
+__decorate([
+    Column({ unique: true }),
+    __metadata("design:type", String)
+], Users.prototype, "recoverPassword", void 0);
 __decorate([
     ManyToOne("Situations", (situations) => situations.users),
     JoinColumn({ name: "situation_id" }),
