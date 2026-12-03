@@ -8,6 +8,7 @@ export declare class Users {
     situation: Situations;
     createdAt: Date;
     updatedAt: Date;
+    hashPassword(): Promise<void>;
     comparePassword(password: string): Promise<boolean>;
 }
 //# sourceMappingURL=Users.d.ts.map

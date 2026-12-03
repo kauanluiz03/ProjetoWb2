@@ -12,13 +12,13 @@ import {verifyToken} from "../middlewares/AuthMiddleware.js";
 const router = express.Router();
 
 // listar usuários (com paginação)
-router.get("/", verifyToken, async (req: Request, res: Response) => {
+router.get("/",  async (req: Request, res: Response) => {
     try {
         const repository = AppDataSource.getRepository(Users);
         const page = Number(req.query.page) || 1;
         const limit = Number(req.query.limit) || 10;
 
-        const result = await PaginationServices.paginate(repository, page, limit, { id: "DESC" });
+        const result = await PaginationServices.paginate(repository, page, limit, { id: "DESC" }, { situation: true });
 
         res.status(200).json(result);
     } catch (error) {
@@ -27,13 +27,14 @@ router.get("/", verifyToken, async (req: Request, res: Response) => {
 });
 
 // visualizar um usuário (já traz a situação)
-router.get("/:id", async (req: Request<{ id: string }>, res: Response) => {
+router.get("/:id", verifyToken, async (req: Request<{ id: string }>, res: Response) => {
     try {
         const repository = AppDataSource.getRepository(Users);
         const {id} = req.params;
         const user = await repository.findOne({
-            where : { id: parseInt(id) },
             relations: { situation: true },
+            where : { id: parseInt(id) },
+            
         });
 
         if (!user) {
@@ -82,7 +83,7 @@ router.post("/", async (req: Request, res: Response) => {
             return;
         }
 
-        data.password = await bcrypt.hash(data.password, 10);
+        //data.password = await bcrypt.hash(data.password, 10);
 
         const newUser = UserRepository.create(data);
 
@@ -133,7 +134,7 @@ router.put("/users-password/:id", async (req: Request<{ id: string }>, res: Resp
             return;
         }
 
-       data.password = await bcrypt.hash(data.password, 10);
+       //data.password = await bcrypt.hash(data.password, 10);
 
         userRepository.merge(user, data);
 

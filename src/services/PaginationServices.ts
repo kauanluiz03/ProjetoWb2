@@ -1,5 +1,4 @@
-import { Repository, type ObjectLiteral, type FindOptionsOrder } from "typeorm";
-
+import { Repository, type ObjectLiteral, type FindOptionsOrder, type FindOptionsRelations } from "typeorm";
 
 interface PaginationResult<T> {
     error: boolean;
@@ -7,17 +6,15 @@ interface PaginationResult<T> {
     currentPage: number;
     lastPage: number;
     totalRecords: number;
-
 }
 
-export class PaginationServices<T> {
+export class PaginationServices {
     static async paginate<T extends ObjectLiteral>(
         repository: Repository<T>,
         page: number = 1,
         limit: number = 10,
-        order: FindOptionsOrder<T> ={}
-
-
+        order: FindOptionsOrder<T> = {},
+        relations?: FindOptionsRelations<T>,
     ): Promise<PaginationResult<T>> {
 
         const totalRecords = await repository.count();
@@ -29,10 +26,13 @@ export class PaginationServices<T> {
         }
 
         const offset = (page - 1) * limit;
+
         const data = await repository.find({
             skip: offset,
             take: limit,
-            order
+            order,
+            // Só inclui "relations" quando ele for informado (exactOptionalPropertyTypes)
+            ...(relations ? { relations } : {}),
         });
 
         return {
@@ -40,7 +40,6 @@ export class PaginationServices<T> {
             data,
             currentPage: page,
             lastPage,
-            totalRecords
+            totalRecords,
         };
-    }
-}
+    }}

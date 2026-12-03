@@ -7,7 +7,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { Entity, PrimaryGeneratedColumn, Column, JoinColumn, ManyToOne } from "typeorm";
+import { Entity, PrimaryGeneratedColumn, Column, JoinColumn, ManyToOne, BeforeInsert, BeforeUpdate } from "typeorm";
 import bcrypt from "bcryptjs";
 let Users = class Users {
     id;
@@ -18,6 +18,11 @@ let Users = class Users {
     situation;
     createdAt;
     updatedAt;
+    async hashPassword() {
+        if (this.password) {
+            this.password = await bcrypt.hash(this.password, 10);
+        }
+    }
     async comparePassword(password) {
         return bcrypt.compare(password, this.password);
     }
@@ -60,6 +65,13 @@ __decorate([
     }),
     __metadata("design:type", Date)
 ], Users.prototype, "updatedAt", void 0);
+__decorate([
+    BeforeInsert(),
+    BeforeUpdate(),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", Promise)
+], Users.prototype, "hashPassword", null);
 Users = __decorate([
     Entity("users")
 ], Users);
