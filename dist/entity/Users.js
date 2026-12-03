@@ -8,6 +8,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 import { Entity, PrimaryGeneratedColumn, Column, JoinColumn, ManyToOne } from "typeorm";
+import bcrypt from "bcryptjs";
 let Users = class Users {
     id;
     name;
@@ -16,6 +17,9 @@ let Users = class Users {
     situation;
     createdAt;
     updatedAt;
+    async comparePassword(password) {
+        return bcrypt.compare(password, this.password);
+    }
 };
 __decorate([
     PrimaryGeneratedColumn(),

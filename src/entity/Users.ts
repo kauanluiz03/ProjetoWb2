@@ -1,5 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column, JoinColumn, ManyToOne } from "typeorm"
 import type { Situations } from "./Situations.js"
+import bcrypt from "bcryptjs";
 
 @Entity("users")
 export class Users {
@@ -29,4 +30,8 @@ export class Users {
         onUpdate: "CURRENT_TIMESTAMP",
     })
     updatedAt!: Date
+
+    async comparePassword(password: string): Promise<boolean> {
+        return bcrypt.compare(password, this.password);
+    }
 }

@@ -3,6 +3,7 @@ import { DataSource } from "typeorm";
 // Importar a entidade
 import { Users } from "../entity/Users.js";
 import { Situations } from "../entity/Situations.js";
+import bcrypt from "bcryptjs";
 export default class CreateUsersseed {
     async run(dataSource) {
         console.log("Iniciando a criação de seeds para a tabela 'users'...");
@@ -23,13 +24,13 @@ export default class CreateUsersseed {
             { id: 1,
                 name: "Adriano Baião",
                 email: "baiao@baiao.com.br",
-                password: "123456",
+                password: await bcrypt.hash("123456", 10),
                 situation: situation
             },
             { id: 2,
                 name: "Aurora",
                 email: "aurora@baiao.com.br",
-                password: "654321",
+                password: await bcrypt.hash("654321", 10),
                 situation: situation
             }
         ];
